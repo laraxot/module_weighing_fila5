@@ -1,14 +1,16 @@
 {
     "name": "laraxot/module_weighing_fila5",
-    "description": "Generic weighing module for the Laraxot ecosystem: scales with TCP ASCII/manual/fake drivers, gross/tare/net weighing tickets attachable to any model.",
+    "description": "Modulo Weighing per Laraxot: bilance con driver TCP, manuale e fake, ticket di pesata lordo/tara/netto allegabili a qualsiasi modello.",
     "keywords": [
-        "laraxot",
-        "laravel",
-        "filament",
-        "module_weighing",
-        "scale",
+        "weighing",
+        "scales",
         "weighbridge",
-        "weighing"
+        "tcp",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
     ],
     "homepage": "https://github.com/laraxot/module_weighing_fila5",
     "license": "MIT",
