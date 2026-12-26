@@ -6,6 +6,7 @@ namespace Modules\Weighing\Actions;
 
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Netto = lordo - tara, arrotondato al grammo. Funzione pura (testata in unit).
@@ -23,8 +24,8 @@ class CalculateNetWeightAction
         $net = round($grossKg - $tareKg, 3);
 
         Assert::greaterThanEq($net, 0.0, (string) __('weighing::exceptions.negative_net', [
-            'gross' => number_format($grossKg, 3, ',', '.'),
-            'tare' => number_format($tareKg, 3, ',', '.'),
+            'gross' => app(FormatNumberAction::class)->execute($grossKg, FormatNumberAction::KG_MAX_DECIMALS),
+            'tare' => app(FormatNumberAction::class)->execute($tareKg, FormatNumberAction::KG_MAX_DECIMALS),
         ]));
 
         return $net + 0.0;

@@ -14,6 +14,7 @@ use Modules\Weighing\Enums\ScaleDriverEnum;
 use Modules\Weighing\Enums\ScaleTypeEnum;
 use Modules\Weighing\Models\Scale;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Lang: Modules/Weighing/lang/{locale}/scales.php.
@@ -32,7 +33,7 @@ class ScalesTable extends XotBaseResourceTable
             'driver' => TextColumn::make('driver')->badge(),
             'host' => TextColumn::make('host')->toggleable(isToggledHiddenByDefault: true),
             'max_capacity_kg' => TextColumn::make('max_capacity_kg')->numeric(0)->suffix(' kg')->sortable(),
-            'resolution_kg' => TextColumn::make('resolution_kg')->numeric(3)->suffix(' kg'),
+            'resolution_kg' => TextColumn::make('resolution_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
             'verified_until' => TextColumn::make('verified_until')
                 ->date()
                 ->sortable()

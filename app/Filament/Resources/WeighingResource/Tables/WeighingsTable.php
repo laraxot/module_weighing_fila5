@@ -15,6 +15,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Modules\Weighing\Enums\WeighingDirectionEnum;
 use Modules\Weighing\Enums\WeighingStatusEnum;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Lang: Modules/Weighing/lang/{locale}/weighings.php.
@@ -32,9 +33,9 @@ class WeighingsTable extends XotBaseResourceTable
             'status' => TextColumn::make('status')->badge()->sortable(),
             'vehicle_plate' => TextColumn::make('vehicle_plate')->searchable(),
             'scale' => TextColumn::make('scale.code'),
-            'gross_kg' => TextColumn::make('gross_kg')->numeric(0)->suffix(' kg'),
-            'tare_kg' => TextColumn::make('tare_kg')->numeric(0)->suffix(' kg'),
-            'net_kg' => TextColumn::make('net_kg')->numeric(0)->suffix(' kg')->sortable(),
+            'gross_kg' => TextColumn::make('gross_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+            'tare_kg' => TextColumn::make('tare_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+            'net_kg' => TextColumn::make('net_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg')->sortable(),
             'weighable_type' => TextColumn::make('weighable_type')
                 ->formatStateUsing(static fn (?string $state): string => $state === null ? '—' : class_basename($state))
                 ->toggleable(isToggledHiddenByDefault: true),

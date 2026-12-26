@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Weighing\Exceptions;
 
 use Modules\Weighing\Models\Scale;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * La bilancia non si puo' usare: inattiva, manuale (peso da digitare), verificazione scaduta, portata superata.
@@ -33,8 +34,8 @@ class ScaleUnavailableException extends WeighingException
     {
         return new self((string) __('weighing::exceptions.scale_overload', [
             'scale' => $scale->code,
-            'kg' => number_format($kg, 3, ',', '.'),
-            'max' => number_format($scale->maxCapacityKg(), 3, ',', '.'),
+            'kg' => app(FormatNumberAction::class)->execute($kg, FormatNumberAction::KG_MAX_DECIMALS),
+            'max' => app(FormatNumberAction::class)->execute($scale->maxCapacityKg(), FormatNumberAction::KG_MAX_DECIMALS),
         ]));
     }
 }

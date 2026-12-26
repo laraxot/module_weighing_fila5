@@ -11,6 +11,7 @@ use Modules\Weighing\Datas\ScaleReadingData;
 use Modules\Weighing\Exceptions\WeighingException;
 use Modules\Weighing\Models\Scale;
 use Modules\Xot\Actions\GetTransKeyAction;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Comune alle azioni "Leggi bilancia". Testi dal file lang dell'azione
@@ -68,7 +69,7 @@ trait InteractsWithScaleReading
         $notification = Notification::make()
             ->title($this->transReadScale($reading->stable ? 'success' : 'unstable', [
                 'scale' => $scale->code,
-                'weight' => number_format($reading->weightKg, 3, ',', '.'),
+                'weight' => app(FormatNumberAction::class)->execute($reading->weightKg, FormatNumberAction::KG_MAX_DECIMALS),
             ]));
 
         $reading->stable ? $notification->success() : $notification->warning();

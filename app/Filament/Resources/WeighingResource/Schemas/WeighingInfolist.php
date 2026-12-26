@@ -9,6 +9,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
 use Modules\Weighing\Models\Weighing;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Lang: Modules/Weighing/lang/{locale}/weighing_infolist.php.
@@ -27,9 +28,9 @@ class WeighingInfolist extends XotBaseResourceInfolist
             'scale' => TextEntry::make('scale.name'),
             'vehicle_plate' => TextEntry::make('vehicle_plate'),
             'trailer_plate' => TextEntry::make('trailer_plate'),
-            'gross_kg' => TextEntry::make('gross_kg')->numeric(3)->suffix(' kg'),
-            'tare_kg' => TextEntry::make('tare_kg')->numeric(3)->suffix(' kg'),
-            'net_kg' => TextEntry::make('net_kg')->numeric(3)->suffix(' kg')->weight('bold'),
+            'gross_kg' => TextEntry::make('gross_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+            'tare_kg' => TextEntry::make('tare_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+            'net_kg' => TextEntry::make('net_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg')->weight('bold'),
             'gross_weighed_at' => TextEntry::make('gross_weighed_at')->dateTime(),
             'tare_weighed_at' => TextEntry::make('tare_weighed_at')->dateTime(),
             'closed_at' => TextEntry::make('closed_at')->dateTime(),
@@ -57,7 +58,7 @@ class WeighingInfolist extends XotBaseResourceInfolist
         $rows = [];
         foreach ($record->raw_readings ?? [] as $index => $reading) {
             $key = sprintf('%d. %s @ %s', $index + 1, $reading['phase'], $reading['at']);
-            $rows[$key] = number_format($reading['kg'], 3, ',', '.').' kg'.($reading['raw'] !== null ? ' ('.trim($reading['raw']).')' : '');
+            $rows[$key] = app(FormatNumberAction::class)->execute($reading['kg'], FormatNumberAction::KG_MAX_DECIMALS).' kg'.($reading['raw'] !== null ? ' ('.trim($reading['raw']).')' : '');
         }
 
         return $rows;
