@@ -14,10 +14,10 @@ class ScaleReadingParseException extends WeighingException
 
     public static function for(string $raw): self
     {
-        $e = new self((string) __('weighing::exceptions.reading_unparsable'));
-        $e->raw = mb_substr(trim($raw), 0, 80);
+        $exception = new self((string) __('weighing::exceptions.reading_unparsable'));
+        $exception->raw = mb_substr(trim($raw), 0, 80);
 
-        return $e;
+        return $exception;
     }
 
     public static function invalidPattern(string $pattern): self
