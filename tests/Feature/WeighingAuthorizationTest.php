@@ -22,6 +22,10 @@ use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Models\Policies\Concerns\DeniesUndeclaredFilamentAbilities;
 use PHPUnit\Framework\Assert;
 
+use function Safe\class_uses;
+use function Safe\file_get_contents;
+use function Safe\preg_match_all;
+
 uses(TestCase::class);
 
 /** GenericUser che implementa Authorizable, come il Gate::before di spatie/permission richiede. */
@@ -93,7 +97,7 @@ describe('Weighing policies', function (): void {
         foreach (weighingPolicies() as $class) {
             $file = (new ReflectionClass($class))->getFileName();
             Assert::assertIsString($file);
-            preg_match_all("/hasPermissionTo\\('([^']+)'\\)/", (string) file_get_contents($file), $matches);
+            preg_match_all("/hasPermissionTo\\('([^']+)'\\)/", file_get_contents($file), $matches);
             $used = [...$used, ...$matches[1]];
         }
 
