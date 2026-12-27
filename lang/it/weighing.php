@@ -18,6 +18,7 @@ return [
         'direction' => ['label' => 'Verso', 'placeholder' => '', 'helper_text' => 'Ingresso: prima pesata lordo. Uscita: prima pesata tara'],
         'scale_id' => ['label' => 'Bilancia', 'placeholder' => 'Nessuna (peso digitato)', 'helper_text' => ''],
         'vehicle_plate' => ['label' => 'Targa', 'placeholder' => 'Es. AB123CD', 'helper_text' => ''],
+        'status' => ['label' => 'Stato'],
         'first_kg' => ['label' => 'Prima pesata (kg)', 'placeholder' => '0', 'helper_text' => ''],
         'second_kg' => ['label' => 'Seconda pesata (kg)', 'placeholder' => '0', 'helper_text' => 'Tara per gli ingressi, lordo per le uscite'],
         'net_kg' => ['label' => 'Peso netto (kg)', 'placeholder' => '0', 'helper_text' => 'Pesata singola: il valore letto e\' gia\' netto'],

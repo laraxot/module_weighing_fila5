@@ -18,6 +18,7 @@ return [
         'direction' => ['label' => 'Direction', 'placeholder' => '', 'helper_text' => 'Inbound: first weighing is gross. Outbound: first weighing is tare'],
         'scale_id' => ['label' => 'Scale', 'placeholder' => 'None (typed weight)', 'helper_text' => ''],
         'vehicle_plate' => ['label' => 'Plate', 'placeholder' => 'E.g. AB123CD', 'helper_text' => ''],
+        'status' => ['label' => 'Status'],
         'first_kg' => ['label' => 'First weighing (kg)', 'placeholder' => '0', 'helper_text' => ''],
         'second_kg' => ['label' => 'Second weighing (kg)', 'placeholder' => '0', 'helper_text' => 'Tare for inbound, gross for outbound'],
         'net_kg' => ['label' => 'Net weight (kg)', 'placeholder' => '0', 'helper_text' => 'Single weighing: the reading is already net'],

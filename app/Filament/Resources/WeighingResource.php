@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Weighing\Filament\Resources;
 
 use Filament\Resources\RelationManagers\RelationManager;
+use Illuminate\Database\Eloquent\Model;
 use Modules\Weighing\Filament\Resources\WeighingResource\Pages\ListWeighings;
 use Modules\Weighing\Filament\Resources\WeighingResource\Pages\ViewWeighing;
 use Modules\Weighing\Models\Weighing;
@@ -17,6 +18,37 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 class WeighingResource extends XotBaseResource
 {
     protected static ?string $model = Weighing::class;
+
+    /**
+     * Ricerca globale per numero del ticket o per targa di automezzo e rimorchio.
+     */
+    protected static ?string $recordTitleAttribute = 'ticket_number';
+
+    /**
+     * @return list<string>
+     */
+    #[\Override]
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['ticket_number', 'vehicle_plate', 'trailer_plate'];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    #[\Override]
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        if (! $record instanceof Weighing) {
+            return [];
+        }
+
+        return static::globalSearchDetails([
+            'vehicle_plate' => $record->vehicle_plate,
+            'direction' => $record->direction,
+            'status' => $record->status,
+        ]);
+    }
 
     /**
      * @return array<string, class-string<RelationManager>>

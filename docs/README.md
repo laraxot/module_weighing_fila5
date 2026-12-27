@@ -82,6 +82,8 @@ Il pannello è `weighing::admin`.
 
 Le due azioni "Leggi bilancia" prendono i testi dal lang di Weighing (`read_scale_header.php`, `read_scale_field.php`), così si presentano uguali in ogni modulo che le usa. Le altre etichette arrivano dai file lang per classe (`{model}.php`, `{model}_form.php`, `{model}_infolist.php`, `{models}.php`, `*_enum.php`), in it ed en.
 
+- **Ricerca globale (`mod+k`):** pesate per numero del ticket o targa dell'automezzo o del rimorchio, con targa, verso e stato. Test: `tests/Feature/WeighingGlobalSearchTest.php`; regole comuni in [Xot](../../Xot/docs/wiki/filament-panel-features.md#ricerca-globale).
+
 ## Punti di estensione (config `weighing`)
 
 - `tcp_ascii.*`: timeout, righe massime, comando di richiesta, porta di default, regex del peso, marcatore di stabilità, fattore di unità.
